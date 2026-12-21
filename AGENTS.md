@@ -10,18 +10,17 @@ The mod is developed in C# using the game's supported modding framework.
 
 - `../Documentation Reference/README_MODDING.txt` contains the game's official modding instructions and should be consulted when configuring the project or implementing game integration.
 
-- The current target game version is **1.012**.
+- The current target game version is **1.014**.
 
-- `../Decompiled Source/1.012/` contains the current
+- `../Decompiled Source/1.014/` contains the current
   decompiled game source for investigation and integration.
 
-- `../Game Assemblies Copies/1.012/Managed/` contains
+- `../Game Assemblies Copies/1.014/Managed/` contains
   the current compiled game assemblies for reference
   and build dependencies.
 
-- The corresponding `1.011` directories contain the
-  previous game version and should be used only when
-  comparing changes or investigating regressions.
+- The corresponding `1.013` directories are the previous local baseline for
+  comparisons and regression investigations.
 
 - Always prioritize the current target version when
   developing features or checking compatibility.

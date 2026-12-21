@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 
 // In-memory Item/Inventory and a small PR-effect boundary. These are not Unity
 // objects and do not execute proprietary game code. Metadata checks below verify
-// that the production bridge's narrow IL seam also exists in the 1.012 assembly.
+// that the production bridge's narrow IL seam also exists in the supplied game assembly.
 public abstract class SerializedItemProperty { }
 public sealed class TakeOnlySerializedItemProperty : SerializedItemProperty { }
 public sealed class AutoExpandSerializedItemProperty : SerializedItemProperty { }

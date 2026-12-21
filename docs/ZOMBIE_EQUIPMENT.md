@@ -21,9 +21,10 @@ multicast delegates, crossed owners/action pairs, and unrelated predicates retai
 vanilla. Missing optional insertion/replacement methods leave Collars supported
 and log a warning. No new Harmony or equipment-removal patches are installed.
 
-All four native pickers use addCurrentPlayerWorldZone:false: only player inventory
-and directly held bags are projected from the original MultiInventory. Zone storage
-is not added; the action retains its original inventory list for real transfers.
+In 1.014, all four pickers use the native inventory list for the entry point.
+Direct inspection includes player inventory and directly held bags. Inspect from
+the Zombies tab also includes eligible storage in the player's current world zone.
+The mod projects that list, and the native action uses it for real transfers.
 
 ## Visibility and eligibility
 
@@ -82,9 +83,8 @@ outgoing items, return of the old item through the original access list, slot
 assignment, and TryUpdateZombie notifications. No transfer order, property-reset
 behavior, inventory-full recovery, or callback exception handling is changed.
 
-Secondary-action unequipping stays unpatched. Its native return destination may
-include zone storage, unlike the incoming picker. No empty-collar action, equipment
-reservation, or mod consumption is introduced.
+Secondary-action unequipping stays unpatched and uses the game's default inventory
+list, which can include eligible current-zone storage.
 
 ## Validation
 
@@ -105,9 +105,11 @@ getters at startup. Missing optional support leaves Collars available.
 In-game regression checklist:
 
 1. Confirm the startup log reports equipment support and the existing setting is kept.
-2. Open insertion and replacement pickers for each equipment category. Check titles,
-   player/bag totals, excluded zone storage, scrolling, empty results, tooltips,
-   mouse/controller navigation, cancellation, and repeated openings.
+2. Compare direct inspection with Inspect from the Zombies tab for insertion,
+   replacement, and collar upgrades. Both should show eligible backpack and bag
+   stock. Verify eligible player-zone storage is included through the Zombies tab
+   only. Check titles, scrolling, empty results, tooltips, mouse/controller
+   navigation, cancellation, and repeated openings.
 3. Put identical pieces in separate slots/bags; confirm combined quantities, separate
    full-ID variants, and transfer of exactly one real piece. Cancellation must not
    change inventories or equipped GUIDs.
@@ -115,8 +117,10 @@ In-game regression checklist:
    For each category, confirm owned copies of the equipped full definition stay
    visible but disabled for mouse/controller selection; other variants and empty
    slots remain selectable when native rules allow them.
-5. Replace and unequip items; check returned equipment, limited inventory space,
-   work/talent/combat updates, and native notifications.
+5. Equip from zone storage via the Zombies tab and check the source UID and exact
+   quantity deducted. Replace gear with a full backpack and check where the old
+   item goes. Check instance-property fallback, unequipping, work/talent/combat
+   updates, and native notifications.
 6. Regression-test Collars, including disabled upgrades, one-unit consumption,
    old-collar removal, and correct zombie ownership.
 7. Disable with each picker open and verify vanilla restoration. Re-enable for the

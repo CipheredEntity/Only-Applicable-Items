@@ -68,7 +68,7 @@ canvas overrides; exception identity; reentrancy; late initialization/live toggl
 foreign counter changes; unpatching; and disposal/reinitialization during callbacks.
 
 Use the shared [build and probe procedure](DEVELOPMENT.md#build-and-checks).
-The native controller link and managed references must both target 1.012.
+The native controller link and managed references must both target 1.014.
 
 The probe's tooling DLLs stay in ignored test output, never in the mod package.
 Neither build nor probe installs the mod or launches the game. It requires the

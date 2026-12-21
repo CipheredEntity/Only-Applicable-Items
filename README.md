@@ -46,7 +46,7 @@ This fix is enabled by default and can be disabled independently of the inventor
 
 When you open a supported item-selection menu, Only Applicable Items gathers relevant items from the inventories the game normally makes accessible for that action.
 
-This typically includes your backpack, directly held bags, and accessible nearby storage. Some actions, such as zombie equipment selection and shop selling, retain their original restrictions and do not include nearby storage.
+This typically includes your backpack, directly held bags, and eligible storage in your current world zone. Shop selling and direct zombie inspection use your backpack and bags. Inspecting a zombie from the Zombies tab also includes eligible storage in your current world zone.
 
 Identical item definitions are displayed together with combined quantities, while different qualities and item variants remain separate.
 
@@ -111,7 +111,7 @@ For a complete explanation of the settings, see the [Configuration Documentation
 ## Compatibility
 
 - **Game:** Graveyard Keeper 2
-- **Developed for:** Version 1.012
+- **Build target:** Version 1.014
 - **Framework:** The game's included BepInEx 5 modding support
 - **Additional required mods:** None
 

@@ -1,7 +1,7 @@
 # Development guide
 
 This guide describes **Only Applicable Items 1.1.0** for **Graveyard Keeper 2
-1.012**. It is the entry point for architecture, local development, and validation.
+1.014**. It is the entry point for architecture, local development, and validation.
 [CONFIGURATION.md](CONFIGURATION.md) is the authoritative reference for settings,
 names, and live changes. Feature documents below own the action-specific details.
 
@@ -87,7 +87,8 @@ restoration fails, the picker closes instead of retrying a gameplay action.
   transfers that discard instance data. Equipment and PR add stricter safeguards.
 - **Reuse native rules deliberately.** Inventory access usually means the player,
   qualifying current-world-zone storage, and directly held bags, not a new radius
-  search. Zombie equipment and trading exclude zone storage. Eligibility,
+  search. Trading and direct zombie inspection exclude zone storage. Inspecting
+  from the Zombies tab includes eligible storage in the player's current zone. Eligibility,
   quantities, UID-vs-ID selection, and consumption timing differ by action.
   Preserve native rules unless an explicitly scoped feature says otherwise.
 - **Respect other UI owners.** Shared section ownership requires the exact count,
@@ -164,11 +165,11 @@ to the repository root, not to `docs/`:
 
 | Reference | Location |
 | --- | --- |
-| Game/Unity/BCL assembly copies | `../Game Assemblies Copies/1.012/Managed/` |
-| Decompiled gameplay source | `../Decompiled Source/1.012/Assembly-CSharp/` |
-| Decompiled framework/controller source | `../Decompiled Source/1.012/LazyBearTechnology/LazyBearTechnology/` |
+| Game/Unity/BCL assembly copies | `../Game Assemblies Copies/1.014/Managed/` |
+| Decompiled gameplay source | `../Decompiled Source/1.014/Assembly-CSharp/` |
+| Decompiled framework/controller source | `../Decompiled Source/1.014/LazyBearTechnology/LazyBearTechnology/` |
 | BepInEx/Harmony tooling | `<game>/BepInEx/core/` |
-| Prior comparison baseline only | Matching `1.011` reference directories |
+| Prior comparison baseline | Matching `1.013` reference directories |
 
 `OnlyApplicableItems.csproj` defaults to the current assembly copies. The runtime
 probe uses the same version and links the external controller source in place.
@@ -209,7 +210,7 @@ dotnet build tests/RuntimeProbe/RuntimeProbe.csproj -c Release
 # Run only after the probe build succeeds; substitute your installation path:
 & 'tests/RuntimeProbe/bin/Release/net472/RuntimeProbe.exe' `
   'C:/Program Files (x86)/Steam/steamapps/common/Graveyard Keeper 2' `
-  (Resolve-Path '../Game Assemblies Copies/1.012/Managed').Path
+  (Resolve-Path '../Game Assemblies Copies/1.014/Managed').Path
 ```
 
 The logic harness also accepts exact test names, for example:
@@ -233,6 +234,12 @@ checks, nine PR checks, and ten configuration/metadata checks, with no failures 
 skips. Both 1.1.0 Release builds completed without warnings or errors. These results do
 not establish in-game behavior. Use each subsequent run's actual output as the
 current result.
+
+The 1.014 retarget passed both Release builds with zero warnings or errors and
+all 200 logic checks. The standalone probe passed seven controller checks, nine PR bridge checks, and ten
+metadata/configuration checks on shipped Mono 6.13.0 and Harmony 2.9.0.0. The
+installed GK2 Mod Menu 1.3.0.0 model check passed. In-game validation for 1.014
+is pending.
 The named test registry and feature test files are the coverage authority. The
 legacy exhaustive action-policy test covers 11 toggles; separate PR/configuration
 tests cover the twelfth. Do not describe that as all combinations of 12 actions.
@@ -266,6 +273,25 @@ Alternatively, direct BepInEx testing uses just the DLL under
 `<game>/BepInEx/plugins/OnlyApplicableItems/`. Use one route to avoid duplicate
 copies; the game's item sync can replace a directly copied DLL. Restart to load a
 new build and verify the loaded version and readiness messages in `LogOutput.log`.
+
+### 1.014 manual test order
+
+1. **Startup and zombie equipment.** Confirm one plugin instance and feature
+   readiness with no compatibility warnings. Compare direct and Zombies-tab
+   inspection. Verify source UID and quantity on insert, replace, and collar
+   upgrade, and the destination of old gear when the backpack is full. Check
+   instance-property fallback and unchanged inventories on cancellation.
+2. **PR Machine and Shop Selling.** Load a quantity larger than any individual
+   stack and verify exact deductions and one application of the machine effect.
+   Check the upgraded limit display. Sell across split stacks with limited offer
+   capacity and check the final quantity, price, and balance.
+3. **Study Table and window sorting.** Switch between mouse and controller,
+   verify the start prompt and both quantity treatments, and reopen from pooled
+   UI. Check layering from the Zombies tab with nested windows.
+4. **Other pickers on a migrated save.** After inventory size is recalculated,
+   check totals across eligible sources, disabled rows, distinct item variants,
+   cancellation, and one completed action per picker. Verify eligible sermon
+   zombie-tech rewards fire once.
 
 Each feature document has its own focused checklist. Across a release, also check
 mouse/controller navigation, empty results, pooled reuse between features and

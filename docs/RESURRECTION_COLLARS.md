@@ -24,7 +24,8 @@ in `src/Core/PickerIdentity.cs`. `[Inventory Names] Resurrection Collars` and
   predicate, so refresh and click-time validation do not require an active scope.
 - The real `UIMultiInventoryWindowData.MultiInventory` remains untouched. Its
   default access includes the player, eligible current-zone storage, and bags
-  exposed by the game's helper. Zombie upgrades still exclude zone storage.
+  exposed by the game's helper. For zombie upgrades, storage access depends on
+  [how the equipment window was opened](ZOMBIE_EQUIPMENT.md#native-scope-and-action-matching).
 - Visibility includes every nonempty ItemType.Collar. The unchanged native
   predicate uses ItemDef.SkullsInBorders(WhiteSkulls, RedSkulls) for selectability.
   Unsuitable collars remain visible and disabled; unrelated items stay hidden.

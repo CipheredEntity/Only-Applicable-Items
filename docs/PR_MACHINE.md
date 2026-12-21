@@ -31,7 +31,7 @@ using a level V PR Machine. This successful initial post-fix test does not estab
 that every loading scenario, compatibility condition, or edge case has passed;
 the regression checklist below remains applicable.
 
-## Native contract (1.012)
+## Native loading contract (1.014)
 
 `UIPanicReductionMachineWindowData.OnResourcePickerPressed` constructs a loader
 MultiInventory and a shared picker with OpenItemCountWindow/IsItemAllowed on the
@@ -126,7 +126,7 @@ per-stack removal. They now retain those reproductions and check the production
 planner's safeguards. Regression checks exercise real production session, request,
 planning and commit code against stand-ins. The Mono probe runs the actual Harmony
 bridge/raw accessors against an in-memory PR effect boundary, and Cecil verifies
-the matching seams and field shapes in the external 1.012 assembly. Neither suite
+the matching seams and field shapes in the external 1.014 assembly. Neither suite
 executes game assembly methods or claims to validate Unity rendering.
 
 PrColdStartCheck is shared by both harnesses. With its balance boundary unavailable,
@@ -134,7 +134,7 @@ it first demonstrates that a named empty item throws, then exercises production
 PrItemFields initialization and every raw accessor without a definition read.
 It failed before the probe correction and passed afterward. Probe metadata checks
 also compare the native parameterless/named Item constructors and default Inventory
-constructor, tying this fixture assumption to 1.012. It does not execute a complete
+constructor in the supplied game assembly. The probe does not execute a complete
 Unity Plugin.Awake sequence. See the development guide for the recorded suite
 baseline and remaining release-level validation limits.
 

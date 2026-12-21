@@ -176,7 +176,7 @@ internal static class PrMachineRuntimeChecks
                 i.Operand is MethodReference call && call.DeclaringType.FullName == "Item").ToArray();
             Require(itemCreations.Length == 1 && ((MethodReference)itemCreations[0].Operand).Parameters.Count == 0,
                 "Native default Inventory must use the balance-independent parameterless Item constructor.");
-            Console.WriteLine("PASS native Item/Inventory cold-start constructor dependencies (1.012 metadata only).");
+            Console.WriteLine("PASS native Item/Inventory cold-start constructor dependencies (metadata only).");
             foreach (string field in new[] { "count", "inventoryFillSize", "inventory", "inventorySize", "properties" })
                 Require(item.Fields.Any(f => f.Name == field && !f.IsStatic && !f.IsInitOnly), "Native raw field: " + field);
             Require(item.Fields.Single(f => f.Name == "inventory").FieldType.FullName == "System.Collections.Generic.List`1<Item>" &&
@@ -186,6 +186,6 @@ internal static class PrMachineRuntimeChecks
             Require(owner.Fields.Any(f => f.Name == "loadSourceInventory" && f.FieldType.FullName == "MultiInventory"), "Native PR loader inventory field.");
             Require(types.Single(t => t.Name == "Inventory").Fields.Any(f => f.Name == "inventoryItem" && f.FieldType.FullName == "Item"), "Native inventory ownership field.");
         }
-        Console.WriteLine("PASS 1.012 PR native signatures, selection/clamp/removal IL seams and raw inventory fields (metadata only).");
+        Console.WriteLine("PASS PR native signatures, selection/clamp/removal IL seams and raw inventory fields (metadata only).");
     }
 }
